@@ -1,0 +1,91 @@
+{
+  "held_out": [
+    {
+      "k": 1,
+      "hits": 6,
+      "mrr": 1.0,
+      "tokens": 119,
+      "median_ms": 5.37,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "k": 3,
+      "hits": 6,
+      "mrr": 1.0,
+      "tokens": 392,
+      "median_ms": 5.37,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "k": 5,
+      "hits": 6,
+      "mrr": 1.0,
+      "tokens": 670,
+      "median_ms": 5.37,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "images": [
+    {
+      "query": "a dark mode website screenshot",
+      "target": "mkdocs_theme_dark_mode.png",
+      "rank": 2,
+      "top": [
+        "color_mode_toggle_menu.png",
+        "mkdocs_theme_dark_mode.png",
+        "search.png"
+      ]
+    },
+    {
+      "query": "a Windows Python installer dialog",
+      "target": "win-py-install.png",
+      "rank": 1,
+      "top": [
+        "win-py-install.png",
+        "multipage.png",
+        "search.png"
+      ]
+    },
+    {
+      "query": "a search dialog with results",
+      "target": "search.png",
+      "rank": 1,
+      "top": [
+        "search.png",
+        "mkdocs_theme_light_mode.png",
+        "mkdocs_theme_dark_mode.png"
+      ]
+    },
+    {
+      "query": "a tall flowchart diagram of plugin events",
+      "target": "plugin-events.svg",
+      "rank": 1,
+      "top": [
+        "plugin-events.svg",
+        "multipage.png",
+        "mkdocs_theme_dark_mode.png"
+      ]
+    }
+  ]
+}

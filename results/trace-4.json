@@ -1,0 +1,7 @@
+{
+  "model": "qwen3:4b-instruct",
+  "question": "Hi, what can you help me with?",
+  "calls": [],
+  "answer": "I can help you with anything related to MkDocs, such as configuration, navigation, or troubleshooting. Let me know your specific question!",
+  "answer_source": "model"
+}

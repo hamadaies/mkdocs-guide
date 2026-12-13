@@ -1,0 +1,32 @@
+{
+  "model": "qwen3:4b-instruct",
+  "question": "Give me the copyright line for my mkdocs.yml with the current year.",
+  "calls": [
+    {
+      "tool": "get_time",
+      "origin": "model",
+      "arguments": {
+        "timezone": "UTC"
+      },
+      "result": "2026-12-13T14:24:31+00:00"
+    },
+    {
+      "tool": "search_mkdocs_docs",
+      "origin": "guard",
+      "arguments": {
+        "query": "Give me the copyright line for my mkdocs.yml with the current year."
+      },
+      "result": {
+        "text_query": "Give me the copyright line for my mkdocs.yml with the current year.",
+        "passages": [
+          "configuration.md | Configuration > Project information > copyright\nSet the copyright information to be included in the documentation by the theme.\n\n**default**: `null`",
+          "installation.md | MkDocs Installation\nA detailed guide.\n\n---",
+          "deploying-your-docs.md | Deploying your docs > Read the Docs\nRead the Docs offers free documentation hosting. You can import your docs\nusing the Git version control system. Read the Docs supports MkDocs out-of-the-box.\nFollow the [instructions] on their site to arrange the files in your repository properly,\ncreate an account and point it at your publicly hosted repository. If properly\nconfigured, your documentation will update each time you push commits to your\npublic repository."
+        ],
+        "images": []
+      }
+    }
+  ],
+  "answer": "copyright: \"© 2026 Your Organization\"",
+  "answer_source": "dated YAML"
+}

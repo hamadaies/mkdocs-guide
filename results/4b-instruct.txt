@@ -1,0 +1,404 @@
+Cell 3
+Pulled models: ['qwen3:4b', 'nomic-embed-text:latest', 'qwen3:14b', 'qwen3:4b-instruct']
+
+Cell 4
+
+Cell 6
+I am a large-scale language model capable of answering questions, creating text such as stories, official documents, emails, scripts, and more, as well as performing logical reasoning and programming.
+
+Cell 8
+Hi Alex! 😊 How can I assist you today?
+----------------------------------------
+I don't know your name. You can tell me your name, and I will be happy to chat with you! 😊
+
+Cell 10
+I can't provide the current exact time because I don't have real-time access to live data or the internet. If you'd like, I can help you figure out the time based on your location or guide you on how to check it yourself. Let me know how I can assist! 😊
+
+Cell 12
+Your name is Alex! 😊 😄
+
+Cell 14
+=== NO REASONING: 0s, 2 output tokens
+3
+
+=== REASONING: 60s, 2557 output tokens
+Sally has 3 brothers. Each of her brothers has 2 sisters. To determine how many sisters Sally has, we analyze the family structure.
+
+1. **Sally's Perspective**: Sally has 3 brothers and some number of sisters (let's call this number $ X $).
+2. **Brothers' Perspective**: Each of Sally's brothers has 2 sisters. This means that from the brothers' perspective, there are 2 girls in the family.
+
+Since Sally is one of the girls in the family, the total number of girls in the family is 2 (Sally and one other sister). Therefore, Sally has 1 sister.
+
+**Final Answer**: 1
+
+
+Cell 19
+
+Cell 20
+================================ Human Message =================================
+
+Hi! My name is Alex.
+================================== Ai Message ==================================
+
+Hi Alex! It's nice to meet you. How can I help you today?
+
+Cell 22
+You: What is my name?
+AI:  I don't know your name. You might need to tell me yourself.
+
+
+Cell 24
+You: Hi! My name is Alex.
+AI:  Hi Alex! It's nice to meet you. How can I help you today?
+
+You: What is my name?
+AI:  Your name is Alex. 😊
+
+You: What is my name?
+AI:  I don't know your name. You might need to tell me yourself.
+
+
+Cell 26
+ human: 'Hi! My name is Alex.'
+    ai: "Hi Alex! It's nice to meet you. How can I help you today?"
+ human: 'What is my name?'
+    ai: 'Your name is Alex. 😊'
+
+Cell 28
+You: I work as a backend engineer.
+AI:  That's great! Backend engineering involves building and maintaining server-side systems and databases. Do you work with any specific technologies or languages?
+
+You: I mostly write Python.
+AI:  Python is excellent for backend development—great for APIs, services, and data handling. Do you use frameworks like Django or Flask?
+
+You: I'm learning about AI agents.
+AI:  That's a fascinating area! AI agents can automate tasks and make decisions. Python has great libraries like LangChain and LangGraph for building them. Want to explore a specific use case?
+
+Approx. tokens sent on each turn: [5, 23, 35, 80, 121]
+
+Cell 30
+num_ctx=256 : I don't know who you are. We can talk about anything you want, but I can't know your name. How about we start a conversation about something interesting? 😊
+num_ctx=8192: Your name is Alex. 😊
+
+Cell 32
+ human: 'I mostly write Python.'
+    ai: 'Python is excellent for backend development—great for APIs, services, '
+ human: "I'm learning about AI agents."
+    ai: "That's a fascinating area! AI agents can automate tasks and make decis"
+
+Cell 34
+
+Cell 35
+You: Hi, I'm Alex. I'm a backend engineer.
+AI:  Hi Alex! It's great to meet you. How can I assist you today?
+
+You: I'm learning about AI agents this week.
+AI:  That's a great topic! AI agents can automate tasks and make decisions based on inputs. Want to explore how they work or how they might apply to backend systems?
+
+You: My favourite language is Python.
+AI:  Python is excellent for AI agents—clean and powerful for building logic and workflows. It's great for backend systems too. Any projects you're working on?
+
+You: I have a dog called Biscuit.
+AI:  That's a lovely name—Biscuit! Dogs are great companions, just like well-designed AI agents. How's Biscuit doing? 😊
+
+Messages left in state: 2
+SUMMARY: Alex, a backend engineer, is learning about AI agents this week. They prefer Python, which is well-suited for building AI agents and backend systems. The conversation highlights their interest in how AI agents can be applied in backend contexts.
+
+Cell 37
+You: What do you know about me?
+AI:  You're a backend engineer who enjoys learning about AI agents, with a preference for Python. You have a dog named Biscuit, showing a warm, personal side.
+
+
+Cell 39
+
+Cell 40
+You: Hi! I'm Alex and I'm allergic to peanuts.
+AI:  Hi Alex! That's important to know—always carry an epinephrine auto-injector if you're allergic. Be sure to read labels carefully and avoid cross-contamination.
+
+You: Can you suggest a snack for me?
+AI:  Sure! Try a slice of apple with a handful of grapes or a piece of carrot sticks with hummus. Both are peanut-free and safe for your allergy.
+
+You: Can you suggest a snack for me?
+AI:  Sure! How about a handful of mixed nuts or a banana with a sprinkle of cinnamon? Both are easy to grab and satisfying.
+
+
+Cell 41
+{'fact': 'Is allergic to peanuts'}
+
+Cell 43
+BEFORE: I can't provide real-time information such as the current time in Tokyo. To find out what time it is in Tokyo right now, I recommend checking a reliable time zone website or using a digital clock or smartphone with real-time time display.
+
+If you'd like, I can help you calculate the time in Tokyo based on your current location or time zone! 😊
+
+Cell 44
+get_current_time
+Get the current date and time. Use it whenever the answer depends on the current day or time.
+`timezone` is an IANA name like 'Asia/Tokyo' or 'Europe/London', or 'local'.
+{'timezone': {'default': 'local', 'title': 'Timezone', 'type': 'string'}}
+
+Cell 46
+content:    ''
+tool_calls: [{'name': 'get_current_time', 'args': {'timezone': 'Asia/Tokyo'}, 'id': 'a78b6855-963e-4b49-920c-bd1120f85986', 'type': 'tool_call'}]
+
+Cell 48
+tool result: Sunday 13 December 2026, 23:16:02
+AFTER: It is currently 23:16 on Sunday, 13 December 2026, in Tokyo.
+
+Cell 51
+
+Cell 52
+================================ Human Message =================================
+
+What time is it in Tokyo and in London?
+================================== Ai Message ==================================
+Tool Calls:
+  get_current_time (e7d01220-360a-4c42-ad08-bd4b7cff568c)
+ Call ID: e7d01220-360a-4c42-ad08-bd4b7cff568c
+  Args:
+    timezone: Asia/Tokyo
+  get_current_time (6aadbc33-2b6c-473b-89ae-db0cdbe99dea)
+ Call ID: 6aadbc33-2b6c-473b-89ae-db0cdbe99dea
+  Args:
+    timezone: Europe/London
+================================= Tool Message =================================
+Name: get_current_time
+
+Sunday 13 December 2026, 23:16:03
+================================= Tool Message =================================
+Name: get_current_time
+
+Sunday 13 December 2026, 14:16:03
+================================== Ai Message ==================================
+
+The current time in Tokyo is Sunday, 13 December 2026, 23:16. The current time in London is Sunday, 13 December 2026, 14:16.
+
+Cell 54
+LLM alone : I can't provide real-time data like the current date and time in New York. However, you can easily find it using a clock or time website, such as:
+
+- [www.timeanddate.com](https://www.timeanddate.com)
+- Your phone's clock app
+- A search engine with the query: "current time in New York"
+
+If you'd like, I can help you understand time zones or convert times between locations! 😊
+
+You: What's the date and time in New York right now?
+AI:  The current date and time in New York is Sunday, 13 December 2026, 09:16:06.
+
+
+Cell 56
+
+Cell 57
+You: Hi, I'm Alex. I live in Tokyo.
+AI:  Hello Alex! It's great to meet you. How can I assist you today?
+
+
+Cell 59
+================================ Human Message =================================
+
+What time is it where I live?
+================================== Ai Message ==================================
+Tool Calls:
+  get_current_time (c2beb36d-52c1-4464-9976-8ca03155c1b7)
+ Call ID: c2beb36d-52c1-4464-9976-8ca03155c1b7
+  Args:
+    timezone: Asia/Tokyo
+================================= Tool Message =================================
+Name: get_current_time
+
+Sunday 13 December 2026, 23:16:08
+================================== Ai Message ==================================
+
+It is currently Sunday, 13 December 2026, at 23:16 in Tokyo.
+
+Cell 61
+I'm sorry, but I don't know your dog's name or breed. You'd have to tell me that yourself! 😊
+If you'd like, you can share the name and breed, and I’d be happy to help you with fun facts, care tips, or even a little dog-themed joke! 🐶💕
+
+Cell 63
+Answer the question using only the context.
+
+Context: Alex has a 4-year-old golden retriever named Biscuit who loves the beach.
+
+Question: What is the name of my dog, and what breed is it?
+----------------------------------------
+The name of your dog is Biscuit, and it is a golden retriever.
+
+Cell 66
+768 dimensions: [-0.011, -0.025, -0.188, 0.017, 0.053] ...
+
+Cell 67
+0.471  We release new versions of our app to production servers every week.
+0.391  I booked a flight to Rome for my holiday.
+0.305  My cat sleeps on the sofa all day.
+
+Cell 69
+A (3, 3)    cosine=1.00  dot=6.0  euclidean=2.83  manhattan=4.00
+B (1, 0.4)  cosine=0.92  dot=1.4  euclidean=0.60  manhattan=0.60
+
+Cell 71
+length of the query vector: 1.0
+
+cosine=0.471  dot=0.471  euclidean=1.028  manhattan=22.40  We release new versions of our app to product
+cosine=0.391  dot=0.391  euclidean=1.104  manhattan=24.44  I booked a flight to Rome for my holiday.
+cosine=0.305  dot=0.305  euclidean=1.179  manhattan=25.91  My cat sleeps on the sofa all day.
+
+Cell 73
+site_name: Nebula Engineering Handbook
+nav:
+  - Home: index.md
+  - Engineering:
+      - Deployments: engineering/deployments.md
+      - On-call: engineering/on-call.md
+      - Code review: engineering/code-review.md
+  - People:
+      - Onboarding: people/onboarding.md
+      - Time off: people/time-off.md
+
+
+Cell 75
+28 chunks from 6 pages
+
+{'source': 'engineering/code-review.md'}
+[Code review]
+## Review speed
+
+Reviewers should respond within **one business day**. If a PR waits longer, ping the `#code-review` channel in Cosmos.
+
+Cell 77
+people/onboarding.md → ## Production access
+engineering/on-call.md → ## Paging and escalation
+engineering/on-call.md → ## Severity levels
+
+Cell 79
+WITHOUT RAG: As of now, there is no publicly available or officially documented information about an "on-call rotation" or a stipend at a company named "Nebula" in a professional or organizational context—especially not in a way that would clearly define such a structure.
+
+It's possible you may be referring to:
+
+1. **Nebula (a tech or startup company)** – There is a company called Nebula (e.g., Nebula Computing, or Nebula Energy), but none of these are known for having a formal "on-call rotation" or stipend structure for employees in a way that is publicly detailed.
+
+2. **Nebula in a medical or emergency context** – In healthcare, "on-call rotations" are common, but these are typically associated with hospitals or medical training programs, not a company named "Nebula."
+
+3. **A confusion with another organization** – It's possible you may be thinking of a different company, such as **Nebula (a cloud computing service)** or **Nebula (a research or academic group)**, which may not have such employee structures.
+
+4. **A fictional or internal reference** – If "Nebula" refers to a fictional setting, a game, or an internal company policy, then the details would not be publicly available.
+
+👉 In summary:
+There is no publicly available information about an on-call rotation or stipend at a company named "Nebula" that matches the structure you're asking about. If you can provide more context—such as the industry (e.g., tech, healthcare, research), the location, or the full name of the organization—it would help clarify your question.
+
+If you meant a different company or a specific role (e.g., in a medical residency, tech support, or emergency services), please clarify, and I’d be happy to help!
+
+WITH RAG:    At Nebula, an on-call rotation is one week long, and the stipend is 300 EUR per week. The source file is engineering/on-call.md.
+
+Cell 81
+
+Cell 82
+To roll back a bad deploy, run `lp rollback <service> --env prod`. This redeploys the previous version in under 2 minutes. The source file is engineering/deployments.md.
+
+You get write access to production on day 30, after your manager approves it in Harbor.
+
+Source file: people/onboarding.md
+
+Cell 84
+
+Cell 85
+================================ Human Message =================================
+
+Who gets paged if nobody acknowledges an alert for 30 minutes?
+================================== Ai Message ==================================
+Tool Calls:
+  search_handbook (60079f36-93c2-4586-ac78-9ae4943e9706)
+ Call ID: 60079f36-93c2-4586-ac78-9ae4943e9706
+  Args:
+    query: pager escalation procedure for alerts unresolved for 30 minutes
+================================= Tool Message =================================
+Name: search_handbook
+
+Source: engineering/on-call.md
+[On-call]
+## Paging and escalation
+
+Alerts are sent through **Beacon**. If production is down, page the primary on-call with `/beacon page primary` in Cosmos.
+
+1. The primary on-call must acknowledge within **10 minutes**.
+2. If not acknowledged, Beacon escalates to the secondary.
+3. After **30 minutes** without acknowledgement, Beacon escalates to the engineering manager on duty.
+
+---
+
+Source: engineering/on-call.md
+[On-call]
+## Severity levels
+
+- **SEV1**: Orbit is down or customer data is at risk. All hands, status page updated every 30 minutes.
+- **SEV2**: A major feature is degraded for many customers. Fix within 4 hours.
+- **SEV3**: Minor issue with a workaround. Fix within 3 business days.
+
+---
+
+Source: engineering/on-call.md
+[On-call]
+## After an incident
+
+Every SEV1 and SEV2 gets a blameless postmortem within **5 business days**, using the postmortem template in the `incidents` repository.
+================================== Ai Message ==================================
+
+If nobody acknowledges an alert for 30 minutes, Beacon escalates it to the engineering manager on duty. This applies regardless of severity. The escalation process is defined in the on-call handbook.
+
+Cell 87
+================================ Human Message =================================
+
+Check the deploy window in the handbook and the current time in Lisbon. Can I deploy to production right now?
+================================== Ai Message ==================================
+Tool Calls:
+  search_handbook (bf837f53-aea0-4aa8-93a0-fd5dab7c7ea7)
+ Call ID: bf837f53-aea0-4aa8-93a0-fd5dab7c7ea7
+  Args:
+    query: deploy window
+  get_current_time (cd749cf6-fd3a-4bf8-853a-20ab83b817ff)
+ Call ID: cd749cf6-fd3a-4bf8-853a-20ab83b817ff
+  Args:
+    timezone: Europe/Lisbon
+================================= Tool Message =================================
+Name: search_handbook
+
+Source: engineering/deployments.md
+[Deployments]
+## Deploy windows
+
+Production deploys are allowed **Monday to Thursday, 10:00 to 16:00 Lisbon time**. There are **no production deploys on Fridays, weekends, or public holidays in Portugal** ("Friday freeze"). Staging can be deployed at any time.
+
+Emergency fixes outside the window need approval from the on-call incident commander in Beacon.
+
+---
+
+Source: engineering/deployments.md
+[Deployments]
+## How to deploy
+
+1. Make sure CI is green on `main` and your pull request has the required approvals.
+2. Run `lp ship <service> --env staging` and check the staging dashboard for 15 minutes.
+3. Run `lp ship <service> --env prod`. Launchpad does a canary release to 5% of traffic for 20 minutes, then rolls out to 100% automatically if error rates stay below 1%.
+
+---
+
+Source: engineering/deployments.md
+[Deployments]
+# Deployments
+
+All services are deployed with **Launchpad**, our internal deployment tool. Never deploy by hand with `kubectl`.
+================================= Tool Message =================================
+Name: get_current_time
+
+Sunday 13 December 2026, 14:18:45
+================================== Ai Message ==================================
+
+Production deploys are not allowed right now. The current time in Lisbon is 14:18, which is during the weekend. Deployments are only permitted Monday to Thursday, 10:00 to 16:00 Lisbon time.
+
+Cell 89
+You: What's the capital of France?
+AI:  The capital of France is Paris.
+
+You: Where do I live, and what's my dog's name?
+AI:  You live in Tokyo. I don't know your dog's name.
+
+Long-term memories: ['Is allergic to peanuts', 'Lives in Tokyo']

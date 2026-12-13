@@ -1,0 +1,16 @@
+{
+  "model": "qwen3:4b-instruct",
+  "question": "What's today's date?",
+  "calls": [
+    {
+      "tool": "get_time",
+      "origin": "model",
+      "arguments": {
+        "timezone": "UTC"
+      },
+      "result": "2026-12-13T14:24:30+00:00"
+    }
+  ],
+  "answer": "Today's date is December 13, 2026.",
+  "answer_source": "model"
+}
