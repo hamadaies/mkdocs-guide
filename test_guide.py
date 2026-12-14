@@ -4,8 +4,8 @@ from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from agent import CASES, K, get_time
-from retrieval import CAP, clean, guides, pictures, sections
+from agent import CASES, K, get_time, missing_calls
+from retrieval import CAP, clean, guides, match_images, pictures, sections
 
 
 class GuideTests(unittest.TestCase):
@@ -24,7 +24,14 @@ class GuideTests(unittest.TestCase):
     def test_clock(self):
         clock = datetime.fromisoformat(get_time.invoke({"timezone": "UTC"}))
         self.assertEqual(clock.utcoffset().total_seconds(), 0)
+        cairo = datetime.fromisoformat(get_time.invoke({"timezone": "Cairo"}))
+        self.assertEqual(cairo.utcoffset().total_seconds(), 7200)
+        ny = datetime.fromisoformat(get_time.invoke({"timezone": "New York"}))
+        self.assertIn(ny.utcoffset().total_seconds(), (-18000, -14400))
         self.assertIn("Unknown", get_time.invoke({"timezone": "wrong/zone"}))
+        calls = missing_calls("What time is it in Cairo?", [])
+        self.assertEqual(calls[0]["name"], "get_time")
+        self.assertEqual(calls[0]["args"]["timezone"], "Africa/Cairo")
 
     def test_index(self):
         idx = guides()
@@ -42,6 +49,16 @@ class GuideTests(unittest.TestCase):
         self.assertEqual(
             idx.texts[idx.rank("Windows Python installer", "dense")[0]].name,
             "win-py-install.png",
+        )
+        self.assertEqual(
+            match_images("Show me a screenshot of the Windows Python installer."),
+            ["win-py-install.png"],
+        )
+        self.assertIn("readthedocs.png", match_images("screenshot of read the docs"))
+        self.assertEqual(match_images("Show me a screenshot of a cat"), [])
+        self.assertEqual(match_images("Show me a screenshot of Docker Compose"), [])
+        self.assertEqual(
+            match_images("Show me a screenshot of MkDocs copyright settings"), []
         )
 
     def test_recorded_routes(self):

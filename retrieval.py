@@ -175,3 +175,72 @@ def pictures():
         CLIP,
         True,
     )
+
+
+def _image_caption(path):
+    name = path.name
+    stem = path.stem.replace("_", " ").replace("-", " ")
+    alts = []
+    for md in sorted(DOCS.rglob("*.md")):
+        text = md.read_text()
+        if name not in text:
+            continue
+        for m in re.finditer(r"!\[([^\]]*)\]\([^)]*" + re.escape(name) + r"\)", text):
+            alt = m.group(1).strip()
+            if alt.lower() not in ("", "screenshot"):
+                alts.append(re.sub(r"(?<=[a-z])(?=[A-Z])", " ", alt))
+        for m in re.finditer(
+            r'<img[^>]*' + re.escape(name) + r'[^>]*alt="([^"]+)"', text
+        ):
+            alts.append(re.sub(r"(?<=[a-z])(?=[A-Z])", " ", m.group(1).strip()))
+    return " — ".join([stem] + list(dict.fromkeys(alts)))
+
+
+@lru_cache
+def _picture_captions():
+    pics = pictures()
+    captions = [_image_caption(p) for p in pics.texts]
+    return model(MINI).encode(
+        captions, normalize_embeddings=True, show_progress_bar=False
+    )
+
+
+def match_images(query, k=2, min_clip=0.22, min_caption=0.40):
+    """Return image filenames matching both CLIP visuals and doc caption semantics."""
+    pics = pictures()
+    scores, ids = pics.db.search(pics.encode([query], query=True), len(pics.texts))
+    topic = re.sub(
+        r"^(?:please\s+)?(?:can you\s+)?(?:show|find|display|give|get)(?:\s+me)?\s+",
+        "",
+        query.strip(),
+        flags=re.I,
+    )
+    topic = re.sub(
+        r"\b(?:from|in)\s+the\s+mkdocs\s+(?:user\s+)?(?:guide|docs|documentation)\b",
+        "",
+        topic,
+        flags=re.I,
+    )
+    topic = re.sub(
+        r"^(?:a|an|the)\s+(?:screenshot|image|picture|photo|diagram|visual)s?\s+(?:of|showing|for)\s+",
+        "",
+        topic.strip(),
+        flags=re.I,
+    )
+    topic = re.sub(
+        r"\b(?:screenshot|image|picture|photo|visual)s?\b", "", topic, flags=re.I
+    )
+    topic = re.sub(r"\bmkdocs(?:\.yml)?\b", "", topic, flags=re.I)
+    topic = re.sub(r"\s+", " ", topic).strip(" .?!") or query
+    q_vec = model(MINI).encode(
+        [topic], normalize_embeddings=True, show_progress_bar=False
+    )[0]
+    cap_vecs = _picture_captions()
+    matched = []
+    for clip_score, idx in zip(scores[0], ids[0]):
+        cs = float(clip_score)
+        ms = float(cap_vecs[idx] @ q_vec)
+        if cs >= min_clip and ms >= min_caption:
+            matched.append((cs + 0.5 * ms, pics.texts[idx].name))
+    matched.sort(reverse=True)
+    return [name for _, name in matched[:k]]

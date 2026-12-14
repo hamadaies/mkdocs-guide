@@ -1,9 +1,10 @@
+import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from agent import ask
-from retrieval import DOCS, guides, pictures
+from retrieval import DOCS, guides, match_images, pictures
 
 app = FastAPI(title="MkDocs guide")
 
@@ -21,17 +22,16 @@ def home():
 def answer(item: Question):
     try:
         return ask(item.question)
-    except ConnectionError as exc:
+    except (ConnectionError, httpx.ConnectError) as exc:
         raise HTTPException(503, "Start Ollama and pull the chat model.") from exc
 
 
 @app.post("/search")
 def search(item: Question):
     idx = guides()
-    pics = pictures()
     return dict(
         passages=[idx.texts[i] for i in idx.rank(item.question, "dense")[:3]],
-        images=[pics.texts[i].name for i in pics.rank(item.question, "dense")[:2]],
+        images=match_images(item.question, k=2),
     )
 
 
