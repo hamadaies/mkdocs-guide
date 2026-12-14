@@ -1,16 +1,15 @@
 {
   "model": "qwen3:4b-instruct",
   "question": "What's today's date?",
+  "context": "Source: writing-your-docs.md | Writing your docs > Writing with Markdown > Meta-Data > YAML Style Meta-Data\nYAML is able to detect data types. Therefore, in the above example, the values\nof `title`, `summary` and `some_url` are strings, the value of `authors` is a\nlist of strings and the value of `date` is a `datetime.date` object. Note that\nthe YAML keys are case sensitive and MkDocs expects keys to be all lowercase.\nThe top level of the YAML must be a collection of key/value pairs, which results\nin a Python `dict` being returned. If any other type is returned or the YAML\nparser encounters an error, then MkDocs does not recognize the section as\nmeta-data, the page's `meta` attribute will be empty, and the section is not\nremoved from the document.\n\n---\n\nSource: writing-your-docs.md | Writing your docs > Writing with Markdown > Meta-Data > YAML Style Meta-Data\nYAML style meta-data consists of [YAML] key/value pairs wrapped in YAML style\ndelimiters to mark the start and/or end of the meta-data. The first line of\na document must be `---`. The meta-data ends at the first line containing an\nend deliminator (either `---` or `...`). The content between the delimiters is\nparsed as [YAML].\n\n```text\n---\ntitle: My Document\nsummary: A brief description of my document.\nauthors:\n    - Waylan Limberg\n    - Tom Christie\ndate: 2018-07-10\nsome_url: https://example.com\n---\nThis is the first paragraph of the document.\n```\n\n---\n\nSource: choosing-your-theme.md | Choosing your Theme > readthedocs\ns in the\n    sidebar for the current page. Default: `True`.\n\n*   **`titles_only`**: Only include page titles in the sidebar, excluding all\n    section headers for all pages. Default: `False`.\n\n*   **`sticky_navigation`**: If True, causes the sidebar to scroll with the main\n    page content as you scroll the page. Default: `True`.\n\n*   **`locale`**{ #readthedocs-locale }: The locale (language/location) used to\n    build the theme. If your locale is not yet supported, it will fall back\n    to the default.\n\n    The following locales are supported by this theme:\n\n    * `en`: English (default)\n    * (see the list of existing directories `mkdocs/themes/readthedocs/locales/*/`)\n\n    See the guide on [localizing your theme] for more information.\n\n*   **`logo`**: To set a logo on your project instead of the plain text\n    `",
   "calls": [
     {
       "tool": "get_time",
-      "origin": "model",
       "arguments": {
-        "timezone": "UTC"
+        "timezone": "local"
       },
-      "result": "2026-12-13T14:24:30+00:00"
+      "result": "Monday 14 December 2026, 12:09:36"
     }
   ],
-  "answer": "Today's date is December 13, 2026.",
-  "answer_source": "model"
+  "answer": "Today's date is Monday, 14 December 2026."
 }

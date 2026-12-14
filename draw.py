@@ -16,6 +16,7 @@ d.attr(
 labels = {
     "__start__": "Question",
     "__end__": "Answer",
+    "retrieve_docs": "retrieve_docs\nsearch the guide",
     "agent": "Qwen 3",
     "tools": "search_mkdocs_docs\nget_time",
 }

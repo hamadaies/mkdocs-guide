@@ -1,10 +1,12 @@
 import json
+import re
 import unittest
 from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from zoneinfo import ZoneInfo
 
-from agent import CASES, K, get_time, missing_calls
+from agent import CASES, K, get_time, search_mkdocs_docs
 from retrieval import CAP, clean, guides, match_images, pictures, sections
 
 
@@ -22,16 +24,19 @@ class GuideTests(unittest.TestCase):
         self.assertEqual(clean("!!! note\n[link](foo)"), "note\nlink")
 
     def test_clock(self):
-        clock = datetime.fromisoformat(get_time.invoke({"timezone": "UTC"}))
-        self.assertEqual(clock.utcoffset().total_seconds(), 0)
-        cairo = datetime.fromisoformat(get_time.invoke({"timezone": "Cairo"}))
-        self.assertEqual(cairo.utcoffset().total_seconds(), 7200)
-        ny = datetime.fromisoformat(get_time.invoke({"timezone": "New York"}))
-        self.assertIn(ny.utcoffset().total_seconds(), (-18000, -14400))
-        self.assertIn("Unknown", get_time.invoke({"timezone": "wrong/zone"}))
-        calls = missing_calls("What time is it in Cairo?", [])
-        self.assertEqual(calls[0]["name"], "get_time")
-        self.assertEqual(calls[0]["args"]["timezone"], "Africa/Cairo")
+        for zone in ("UTC", "Africa/Cairo"):
+            clock = datetime.strptime(
+                get_time.invoke({"timezone": zone}), "%A %d %B %Y, %H:%M:%S"
+            )
+            now = datetime.now(ZoneInfo(zone)).replace(tzinfo=None)
+            self.assertLess(abs((now - clock).total_seconds()), 60)
+
+    def test_search_tool(self):
+        found = search_mkdocs_docs.invoke(
+            {"query": "Show me a screenshot of the Windows Python installer."}
+        )
+        self.assertEqual(found.count("Source: "), K + 1)
+        self.assertIn("Source: img/win-py-install.png (image)", found)
 
     def test_index(self):
         idx = guides()
@@ -68,15 +73,13 @@ class GuideTests(unittest.TestCase):
                 self.assertEqual(trace["question"], question)
                 self.assertEqual({c["tool"] for c in trace["calls"]}, expected)
                 self.assertTrue(trace["answer"])
+                self.assertGreaterEqual(trace["context"].count("Source: "), K)
+                if i == 5:
+                    self.assertIn("win-py-install.png", trace["context"])
                 for call in trace["calls"]:
-                    if call["tool"] == "search_mkdocs_docs":
-                        self.assertEqual(len(call["result"]["passages"]), K)
-                        if i == 5:
-                            self.assertIn(
-                                "win-py-install.png", call["result"]["images"]
-                            )
-                    elif i == 3:
-                        self.assertIn(call["result"][:4], trace["answer"])
+                    if call["tool"] == "get_time" and i == 3:
+                        year = re.search(r"\d{4}", call["result"]).group()
+                        self.assertIn(year, trace["answer"])
 
 
 if __name__ == "__main__":

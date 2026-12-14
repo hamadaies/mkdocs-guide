@@ -16,7 +16,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}details pre{font:14
 <header><b>MKDOCS / USER GUIDE</b><a href="/docs">API reference</a></header>
 <h1>Ask the guide</h1>
 <form><textarea aria-label="Question" required maxlength="1200" placeholder="How do I add a page to the navigation?"></textarea>
-<nav><button class="primary" value="ask">Ask agent</button><button value="search">Search text &amp; images</button></nav></form>
+<nav><button class="primary">Ask agent</button></nav></form>
 <section><nav id="examples"></nav></section>
 <div id="reply" aria-live="polite"></div>
 </main>
@@ -27,21 +27,22 @@ for(const [label,q] of [['Navigation','How do I add a page to the navigation?'],
 add(document.querySelector('#examples'),'button',label).onclick=()=>{input.value=q;input.focus()}}
 form.onsubmit=async e=>{
 e.preventDefault()
-const mode=e.submitter?.value||'ask'
-reply.textContent=mode==='ask'?'Checking the guide and tools…':'Searching both indexes…'
+reply.textContent='Checking the guide and tools…'
 form.querySelectorAll('button').forEach(b=>b.disabled=true)
 try{
-const res=await fetch('/'+mode,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:input.value})})
+const res=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:input.value})})
 if(!res.ok)throw Error(await res.text())
 const data=await res.json();reply.replaceChildren()
 const card=add(reply,'article','')
-add(card,'small',data.model||'MiniLM / CLIP')
-add(card,'pre',data.answer||'Closest matches')
-for(const call of data.calls||[{tool:'search',arguments:{query:input.value},result:data}]){
-const box=add(card,'details','');box.open=mode==='search'
+add(card,'small',data.model)
+add(card,'pre',data.answer)
+const calls=[{tool:'retrieve_docs',arguments:{query:input.value},result:data.context},...data.calls]
+for(const call of calls){
+const box=add(card,'details','')
 add(box,'summary',call.tool+' · '+Object.values(call.arguments).join(' '))
-for(const text of call.result.passages||[call.result])add(box,'pre',text)
-for(const name of call.result.images||[]){
+add(box,'pre',call.result)
+const names=[...String(call.result).matchAll(/Source: img\/(\S+) \(image\)/g)].map(m=>m[1])
+for(const name of names){
 const link=add(card,'a',name);link.href='/images/'+encodeURIComponent(name)
 const img=add(link,'img','');img.alt=name;img.src=link.href
 }}
